@@ -4,7 +4,7 @@ export type CartItemPayload = {
 };
 
 export const saveCart = async (items: CartItemPayload[]) => {
-  const response = await fetch("http://127.0.0.1:8080/cart", {
+  const response = await fetch("http://127.0.0.1:8000/cart", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

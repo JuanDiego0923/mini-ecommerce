@@ -8,7 +8,7 @@ type Props = {
 };
 
 export default function CartDrawer({ open, onClose }: Props) {
-    const { cart, updateQuantity, removeFromCart, clearCart } = useCart();
+    const { cart, updateQuantity, removeFromCart, clearCart, decreaseAll } = useCart();
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
 
@@ -81,6 +81,14 @@ export default function CartDrawer({ open, onClose }: Props) {
                         disabled={loading || cart.length === 0}
                     >
                         {loading ? "Guardando..." : "Guardar carrito"}
+                    </button>
+
+                    <button
+                        className="restar-btn"
+                        onClick={decreaseAll}
+                        disabled={cart.length === 0}
+                    >
+                        Restar 1 a todos
                     </button>
                 </div>
             </div>

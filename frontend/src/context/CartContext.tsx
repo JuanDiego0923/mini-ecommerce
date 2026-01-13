@@ -9,6 +9,7 @@ type CartContextType = {
   removeFromCart: (id: number) => void;
   updateQuantity: (id: number, quantity: number) => void;
   clearCart: () => void;
+  decreaseAll: () => void;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -37,6 +38,17 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
+  const decreaseAll = () => {
+    setCart((prev) =>
+      prev
+        .map((item) => ({
+          ...item,
+          quantity: item.quantity - 1,
+        }))
+        .filter((item) => item.quantity > 0)
+    );
+  };
+
   const removeFromCart = (id: number) => {
     setCart((prev) => prev.filter((item) => item.id !== id));
   };
@@ -53,7 +65,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart }}
+      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, decreaseAll }}
     >
       {children}
     </CartContext.Provider>

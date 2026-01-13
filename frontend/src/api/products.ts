@@ -6,6 +6,6 @@ export type Product = {
 };
 
 export const fetchProducts = async (): Promise<Product[]> => {
-  const response = await fetch("http://127.0.0.1:8080/products");
+  const response = await fetch("http://127.0.0.1:8000/products");
   return response.json();
 };
